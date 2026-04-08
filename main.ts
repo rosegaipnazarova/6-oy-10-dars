@@ -95,3 +95,88 @@
 //     id: 1,
 //     name: "rose"
 // }
+//6
+// function doubleIfNumber(value: unknown): number | unknown {
+//   if (typeof value === "number") {
+//     return value * 2;
+//   }
+//   return value;
+// }
+
+// function throwError(message: string): never {
+//   throw new Error(message);
+// }
+
+// function checkNever(value: string | number) {
+//   if (typeof value === "string") {
+//     // string 
+//   } else if (typeof value === "number") {
+//     // number 
+//   } else {
+ 
+//     const _exhaustiveCheck: never = value;
+//     return _exhaustiveCheck;
+//   }
+// }
+
+//7
+
+// type ExcludeKeys<T, K extends keyof T> = {
+//   [P in keyof T as P extends K ? never : P]: T[P];
+// };
+// interface User {
+//   id: number;
+//   name: string;
+//   email: string;
+//   age: number;
+// }
+
+// type UserPublicInfo = ExcludeKeys<User, "id" | "age">;
+
+// const userInfo: UserPublicInfo = {
+//   name: "Aziza",
+//   email: "aziza@tuit.uz"
+// };
+
+//8
+
+// function LogAsync(
+//   target: any,
+//   propertyKey: string,
+//   descriptor: PropertyDescriptor
+// ) {
+//   const originalMethod = descriptor.value;
+
+//   descriptor.value = async function (...args: any[]) {
+//     console.log(`Chaqirilmoqda: ${propertyKey}...`);
+    
+//     try {
+//       const result = await originalMethod.apply(this, args);
+//       console.log(`Natija (${propertyKey}):`, result);
+//       return result;
+//     } catch (error) {
+//       console.error(`Xato yuz berdi (${propertyKey}):`, error);
+//       throw error;
+//     }
+//   };
+
+//   return descriptor;
+// }
+
+// class DataService {
+//   @LogAsync
+//   async fetchData(id: number): Promise<string> {
+  
+//     return new Promise((resolve) => {
+//       setTimeout(() => resolve(`Ma'lumot ID: ${id}`), 1000);
+//     });
+//   }
+// }
+
+// const service = new DataService();
+// service.fetchData(101);
+
+
+
+//9
+
